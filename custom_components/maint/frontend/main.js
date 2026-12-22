@@ -1031,14 +1031,14 @@ var MaintDatePicker = class extends i4 {
     return 1;
   }
   weekdayLabels(locale, weekStart) {
-    const base = new Date(2024, 0, 1);
+    const base = new Date(2024, 0, 7);
     const labels = Array.from({ length: 7 }, (_2, index) => {
       const day = new Date(base);
       day.setDate(base.getDate() + index);
       try {
         return new Intl.DateTimeFormat(locale, { weekday: "short" }).format(day);
       } catch {
-        return ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][index];
+        return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][index];
       }
     });
     const rotated = labels.slice(weekStart).concat(labels.slice(0, weekStart));
@@ -3843,6 +3843,7 @@ var MaintPanel = class extends i4 {
       this.deleteState = { ...state };
     });
     this.taskListFeature = new TaskListFeature();
+    this.narrow = false;
     this.dataState = this.dataController.state;
     this.busy = false;
     this.error = null;
@@ -4007,10 +4008,13 @@ var MaintPanel = class extends i4 {
     const hasEntries = this.dataState.entries.length > 0;
     const formDisabled = !this.dataState.selectedEntryId;
     return x`
+      <div class="toolbar">
+        ${this.narrow ? x`<ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button>` : E}
+        <h1 class="main-title">${this.panelText("title")}</h1>
+      </div>
       <div class="container">
         <div class="page-header">
           <div class="title-block">
-            <h1>${this.panelText("title")}</h1>
             <p class="subtext">${this.panelText("subtitle")}</p>
           </div>
         </div>
@@ -4220,6 +4224,9 @@ var MaintPanel = class extends i4 {
 __decorateClass([
   n4({ attribute: false })
 ], MaintPanel.prototype, "hass", 2);
+__decorateClass([
+  n4({ type: Boolean })
+], MaintPanel.prototype, "narrow", 2);
 __decorateClass([
   r5()
 ], MaintPanel.prototype, "dataState", 2);
